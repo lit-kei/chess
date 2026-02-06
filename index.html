@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>チェス GUI (ブラウザ)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+    <div class="base">
+        <div class="board-container">
+        <div class="yoko-nums">
+            <span class="num">a</span>
+            <span class="num">b</span>
+            <span class="num">c</span>
+            <span class="num">d</span>
+            <span class="num">e</span>
+            <span class="num">f</span>
+            <span class="num">g</span>
+            <span class="num">h</span>
+        </div>
+        <div class="tate-nums">
+            <span class="num">8</span>
+            <span class="num">7</span>
+            <span class="num">6</span>
+            <span class="num">5</span>
+            <span class="num">4</span>
+            <span class="num">3</span>
+            <span class="num">2</span>
+            <span class="num">1</span>
+        </div>
+        <div id="board" class="board" aria-label="将棋盤"></div>
+        <div id="promotionOverlay" class="hidden">
+        <div class="promotion-box">
+            <img data-piece="5" />
+            <img data-piece="2" />
+            <img data-piece="4" />
+            <img data-piece="3" />
+        </div>
+        </div>
+
+        </div>
+        
+        <div class="side">
+        
+        <div class="controls">
+        <div>手番: <strong id="turn">先手 (▲)</strong></div>
+        <div style="display:flex;gap:8px">
+            <button id="btn-reset">初期化</button>
+            <button id="btn-ana">分析</button>
+        </div>
+        </div>
+        <div class="moves">
+        <div style="font-weight:700;margin-bottom:8px">指し手（簡易ログ）</div>
+        <pre id="history" style="height:200px;overflow:auto"></pre>
+        </div>
+        
+        <div class="input">
+            <div style="font-weight:700;margin-bottom:8px">棋譜を入力</div>
+            <textarea name="inputKifu" id="inputKifu"></textarea>
+            <button id="btn-input">棋譜入力</button>
+
+        </div>
+        </div>
+    </div>
+
+    <div class="assist">
+        <div id="progress-container" style="width: 100%; background: #ddd; height: 10px; margin-top: 10px; border-radius: 5px;">
+            <div id="progress-bar" style="width: 0%; height: 100%; background: #4caf50; border-radius: 5px;"></div>
+        </div>
+
+        <div id="ai">
+    </div>
+    </div>
+
+    </div>
+
+
+    <script src="main.js"></script>
+</body>
+</html>
